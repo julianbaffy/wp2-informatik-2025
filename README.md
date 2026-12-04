@@ -39,7 +39,11 @@ To add a new, empty course, you have to save any file in it (e. g. just 'empty.h
   static/pygames/[courseID]\_[teacherName]/[studentName]\_[studentSurname]/...
   ```
   - `courseID` must be a number
-  - Each student’s directory must contain a file named `download.zip` or a repository named `web`. `download.zip` will be linked on the download-button in gamgrid, the `web` will be linked on the `play online` button and be opened in a new tab. </br>
+  - Each student’s directory must contain at least one of the following (both are allowed):
+    - a file named `download.zip` → linked on the `download` button in the game grid
+    - a directory named `web` containing an `index.html` (e. g. a pygbag build) → linked on the `play online` button and opened in a new tab
+  - A directory without either of them is ignored.
+  - Optional: `thumbnail.png`, `thumbnail.jpg` or `thumbnail.jpeg` is shown as preview image on the card. </br>
 
 2. Deploy by pushing the commit to GitHub (the site will be automatically deployed via Vercel). Locally run `npm run dev`.
 
@@ -68,8 +72,9 @@ They save the different courses, in which each project has been carried out.
     "courseID": "1",
     "teacher": "EXAMPLE",
     "title": "Student A",
-    "downloadUrl": "/pygames/1_EXAMPLE/Student_A/download.zip",
-    "onlineUrl": "..."
+    "downloadUrl": "/pygames/1_EXAMPLE/Student_A/download.zip", // or null
+    "onlineUrl": "/pygames/1_EXAMPLE/Student_A/web/index.html", // or null
+    "thumbnailUrl": "/pygames/1_EXAMPLE/Student_A/thumbnail.png" // or undefined
   },
   ...
 ]

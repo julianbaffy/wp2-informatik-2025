@@ -103,26 +103,32 @@ async function generateGameLinks() {
 
     for (const studentDir of studentDirs) {
       const studentPath = path.join(coursePath, studentDir);
-      const zipFile = path.join(studentPath, "download.zip");
-
       try {
-        const statZip = await stat(zipFile);
-        if (!statZip.isFile()) continue;
+        if (!(await stat(studentPath)).isDirectory()) continue;
       } catch {
         continue;
       }
 
-      const title = studentDir.replace(/_/g, " ").replace(/\b(\w)/g, c => c.toUpperCase());
-      const downloadUrl = `/pygames/${courseFolder}/${studentDir}/download.zip`;
+      // Ein Spiel wird angezeigt, sobald download.zip ODER web/index.html vorhanden ist.
+      let downloadUrl = null;
+      try {
+        const statZip = await stat(path.join(studentPath, "download.zip"));
+        if (statZip.isFile()) {
+          downloadUrl = `/pygames/${courseFolder}/${studentDir}/download.zip`;
+        }
+      } catch {}
 
       let onlineUrl = null;
-      const webIndexFile = path.join(studentPath, "web", "index.html");
       try {
-        const statWebIndex = await stat(webIndexFile);
+        const statWebIndex = await stat(path.join(studentPath, "web", "index.html"));
         if (statWebIndex.isFile()) {
           onlineUrl = `/pygames/${courseFolder}/${studentDir}/web/index.html`;
         }
       } catch {}
+
+      if (!downloadUrl && !onlineUrl) continue;
+
+      const title = studentDir.replace(/_/g, " ").replace(/\b(\w)/g, c => c.toUpperCase());
 
       const thumbnailUrl = await findThumbnailUrl(studentPath, `/pygames/${courseFolder}/${studentDir}`);
 
