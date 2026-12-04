@@ -87,7 +87,8 @@
 	.description {
 		flex: 1 1 50%;
 		margin-top: 1em;
-		text-align: justify;
+		text-align: left;
+		hyphens: auto;
 	}
 
 	.info {

@@ -1,84 +1,70 @@
 <script lang="ts">
-    let {courseID, courseTeacher, isActive, smallButtons, openTab }= $props()
-
-    let wasActive = $state(isActive);
-    let justActivated = $state(false);
-
-$effect(() => {
-    if (isActive && !wasActive) {
-        justActivated = true;
-        setTimeout(() => (justActivated = false), 300); // Dauer der Animation
-    }
-    wasActive = isActive;
-    })
-
+    let { courseID, courseTeacher, isActive, smallButtons, openTab, count = 0 } = $props();
 </script>
 
 <button
+    role="tab"
+    id="tab-{courseID}"
+    aria-selected={isActive}
+    tabindex={isActive ? 0 : -1}
+    aria-controls={courseID}
+    aria-label="Kurs {courseID} ({courseTeacher}), {count} {count === 1 ? 'Website' : 'Websites'}"
     onclick={() => openTab(courseID)}
-    class="w-full -my-3 flex justify-center text-center items-center transition-all duration-200
-    {isActive ? 'active' : 'inactive'} {justActivated ? 'justActivated' : ''} {smallButtons ? 'smallButtons' : ''}"
-    >
-   <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 100 100"
-                stroke-width="10"
-                stroke="currentColor"
-                class="w-[14px] h-[14px] leftBracket {isActive ? 'slide-out' : 'slide-in'}"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-            >           
-                <!-- top-line -->
-                <path
-                class="top-line-left"
-                d="M 0 50 L 100 0"
-                />
-            
-                <!-- bottom-line -->
-                <path
-                class="bottom-line-left"
-                d="M 0 50 L 100 100"
-                />
-            </svg>
-            
-            <div class="button-content websites">
-                <div class="left-column">
-                    <span class="if">IF</span>
-                    <span class="teacher">{courseTeacher}</span>
-                </div>
-                <span class="course-id" data-active={isActive}>{courseID}</span>
-            </div>
-<svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 100 100"
-                stroke-width="10"
-                stroke="currentColor"
-                class="w-[14px] h-[14px] rightBracket {isActive ? 'slide-out' : 'slide-in'}"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-            >           
-                <!-- top-line -->
-                <path
-                class="top-line-right"
-                d="M 0 0 L 100 50"
-                />
-            
-                <!-- bottom-line -->
-                <path
-                class="bottom-line-right"
-                d="M 100 50 L 0 100"
-                />
-            </svg>
+    class="tab-button w-full -my-3 flex flex-col justify-center text-center items-center
+    {isActive ? 'active' : 'inactive'} {smallButtons ? 'smallButtons' : ''}"
+>
+    <div class="flex justify-center items-center" aria-hidden="true">
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 100 100"
+            stroke-width="10"
+            stroke="currentColor"
+            class="w-[14px] h-[14px] bracket leftBracket"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+        >
+            <path d="M 0 50 L 100 0" />
+            <path d="M 0 50 L 100 100" />
+        </svg>
 
+        <div class="button-content websites">
+            <div class="left-column">
+                <span class="if">IF</span>
+                <span class="teacher">{courseTeacher}</span>
+            </div>
+            <span class="course-id">{courseID}</span>
+        </div>
+
+        <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 100 100"
+            stroke-width="10"
+            stroke="currentColor"
+            class="w-[14px] h-[14px] bracket rightBracket"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+        >
+            <path d="M 0 0 L 100 50" />
+            <path d="M 100 50 L 0 100" />
+        </svg>
+    </div>
+    <span class="course-count" aria-hidden="true">{count} {count === 1 ? 'Website' : 'Websites'}</span>
 </button>
 
 <style>
+.tab-button {
+    --bracket-shift: 0.625em;
+    opacity: 0.7;
+    transition: opacity 200ms ease;
+}
 
-@import url('https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;700&display=swap');
+.tab-button.active {
+    opacity: 1;
+}
 
-.button-content{
+.button-content {
     margin-left: 8px;
     margin-right: 8px;
     display: flex;
@@ -88,203 +74,120 @@ $effect(() => {
     gap: 8px;
 }
 
-.left-column{
+.left-column {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: end;
 }
 
-.if{
+.if {
     font-size: 24px;
     line-height: 1;
 }
 
-.teacher{
+.teacher {
     font-size: 14px;
     line-height: 0.9;
 }
 
 .course-id {
-  font-size: 51px;
-  font-weight: 700;
+    font-size: 51px;
+    font-weight: 700;
     display: flex;
     align-items: center;
     line-height: 1;
-  opacity: 0.8;
-}
-
-button:hover .course-id,
-.course-id[data-active="true"] {
-  color: var(--color-theme-1);
-  opacity: 0.8;
-  transition: color 0.3s ease, opacity 0.3s ease;
-}
-
-button:hover:not(.active) .course-id{
-    color: var(--color-theme-1);
-    opacity: 0.7;
-    transition: color 0.3s ease, opacity 0.3s ease;
-}
-
-button:hover:not(.active) {
     opacity: 0.8;
-    transition: opacity 0.3s ease;
+    transition: color 200ms ease;
 }
 
-.active{
+.tab-button.active .course-id {
+    color: var(--color-theme-1);
+}
+
+.course-count {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    line-height: 1;
+    margin-top: 0.5em;
+    color: var(--color-text);
+}
+
+/* Klammern < > gleiten beim Hover/aktiven Tab nach außen */
+.bracket {
+    opacity: 0.5;
+    transform: translateX(0);
+    transition:
+        transform 200ms var(--ease-out),
+        opacity 200ms ease;
+}
+
+.tab-button.active .bracket {
     opacity: 1;
 }
 
-.inactive{
-    opacity: 0.7;
+.tab-button.active .leftBracket {
+    transform: translateX(calc(-1 * var(--bracket-shift)));
 }
 
-@keyframes slideLeftOut {
-	from { transform: translateX(0);
-            opacity: 50%; }
-	to   { transform: translateX(-0.625em);
-            opacity: 100%; }
-}
-@keyframes slideLeftIn {
-	from { transform: translateX(-0.625em); }
-	to   { transform: translateX(0); }
-}
-@keyframes slideRightOut {
-	from { transform: translateX(0); }
-	to   { transform: translateX(0.625em); }
-}
-@keyframes slideRightIn {
-	from { transform: translateX(0.625em); }
-	to   { transform: translateX(0); }
+.tab-button.active .rightBracket {
+    transform: translateX(var(--bracket-shift));
 }
 
-/* ----- Immer zurücksetzen, wenn nichts aktiv ist ----- */
-.leftBracket,
-.rightBracket {
-	transform: translateX(0);
-    opacity: 50;
+@media (hover: hover) and (pointer: fine) {
+    .tab-button:hover:not(.active) {
+        opacity: 0.85;
+    }
+
+    .tab-button:hover .course-id {
+        color: var(--color-theme-1);
+    }
+
+    .tab-button:hover .bracket {
+        opacity: 1;
+    }
+
+    .tab-button:hover .leftBracket {
+        transform: translateX(calc(-1 * var(--bracket-shift)));
+    }
+
+    .tab-button:hover .rightBracket {
+        transform: translateX(var(--bracket-shift));
+    }
 }
 
-/* ----- HOVER: Nur wenn NICHT aktiv ----- */
-button:hover:not(.active) .leftBracket {
-	animation: slideLeftOut 0.3s ease forwards;
-    opacity: 75;
-}
-button:hover:not(.active) .rightBracket {
-	animation: slideRightOut 0.3s ease forwards;
-}
-
-/* ----- ACTIVE: Bleibt dauerhaft geslidet ----- */
-button.active .leftBracket {
-	transform: translateX(-0.625em);
-    opacity: 100%;
-}
-button.active .rightBracket {
-	transform: translateX(0.625em);
-    opacity: 100%;
-    animation: none;
-}
-
-/* --- Zurück-Animation bei Mouseleave (wenn NICHT active) --- */
-button:not(:hover):not(.active) .leftBracket {
-	animation: slideLeftIn 0.2s ease forwards;
-}
-button:not(:hover):not(.active) .rightBracket {
-	animation: slideRightIn 0.2s ease forwards;
-}
-
-
-button.justActivated .leftBracket {
-	animation: slideLeftOut 0.3s ease forwards;
-}
-button.justActivated .rightBracket {
-	animation: slideRightOut 0.3s ease forwards;
+.tab-button:active .button-content {
+    transform: scale(0.95);
 }
 
 /* small Buttons */
+.tab-button.smallButtons {
+    --bracket-shift: 0.3em;
+}
 
-button.smallButtons .button-content {
+.tab-button.smallButtons .button-content {
     width: 60px;
     gap: 4px;
     margin-left: 0px;
     margin-right: 0px;
 }
 
-
-button.smallButtons .teacher {
+.tab-button.smallButtons .teacher {
     display: none;
 }
 
-button.smallButtons .course-id {
+.tab-button.smallButtons .course-id {
     font-size: 32px;
 }
 
-button.smallButtons .leftBracket,
-button.smallButtons .rightBracket {
+.tab-button.smallButtons .bracket {
     width: 10px;
     height: 10px;
 }
 
 @media (max-width: 420px) {
-  button.smallButtons .leftBracket,
-  button.smallButtons .rightBracket {
-    display: none;
-  }
+    .tab-button.smallButtons .bracket {
+        display: none;
+    }
 }
-
-
-/* animations for small Buttons */
-
-@keyframes slideLeftOutSmall {
-	from { transform: translateX(0);
-            opacity: 50%; }
-	to   { transform: translateX(-0.4em);
-            opacity: 100%; }
-}
-@keyframes slideLeftInSmall {
-	from { transform: translateX(-0.3em); }
-	to   { transform: translateX(0); }
-}
-@keyframes slideRightOutSmall {
-	from { transform: translateX(0); }
-	to   { transform: translateX(0.3em); }
-}
-@keyframes slideRightInSmall {
-	from { transform: translateX(0.3em); }
-	to   { transform: translateX(0); }
-}
-
-/* Hover bei smallButtons */
-button.smallButtons:hover:not(.active) .leftBracket {
-    animation: slideLeftOutSmall 0.3s ease forwards;
-}
-button.smallButtons:hover:not(.active) .rightBracket {
-    animation: slideRightOutSmall 0.3s ease forwards;
-}
-
-/* Rückanimation */
-button.smallButtons:not(:hover):not(.active) .leftBracket {
-    animation: slideLeftInSmall 0.2s ease forwards;
-}
-button.smallButtons:not(:hover):not(.active) .rightBracket {
-    animation: slideRightInSmall 0.2s ease forwards;
-}
-
-/* Wenn aktiviert (direkt nach Click) */
-button.smallButtons.justActivated .leftBracket {
-    animation: slideLeftOutSmall 0.3s ease forwards;
-}
-button.smallButtons.justActivated .rightBracket {
-    animation: slideRightOutSmall 0.3s ease forwards;
-}
-
-/* Aktiv-Zustand bei smallButtons */
-button.smallButtons.active .leftBracket {
-	transform: translateX(-0.3em);
-}
-button.smallButtons.active .rightBracket {
-	transform: translateX(0.3em);
-}
-
 </style>

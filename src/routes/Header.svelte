@@ -7,7 +7,7 @@
 <header>
 	<div class="header-container">
 	<div class="corner">
-		<a href="https://www.apostelgymnasium.de/" target="_blank">
+		<a href="https://www.apostelgymnasium.de/" target="_blank" rel="noopener">
 			<img src={logo} alt="Apostelgymnasium" />
 		</a>
 	</div>
@@ -59,6 +59,8 @@
 	.corner {
 		width: 3em;
 		height: 3em;
+		margin-inline: 0.5em;
+		flex-shrink: 0;
 	}
 
 	.corner a {
@@ -128,14 +130,23 @@
 		padding: 0 0.5rem;
 		color: var(--color-text);
 		font-weight: 700;
-		font-size: 0.8rem;
+		font-size: 0.875rem;
 		text-transform: uppercase;
 		letter-spacing: 0.1em;
 		text-decoration: none;
-		transition: color 0.2s linear;
+		transition: color 150ms ease;
 	}
 
-	a:hover {
-		color: var(--color-theme-1);
+	@media (hover: hover) and (pointer: fine) {
+		a:hover {
+			color: var(--color-theme-1);
+		}
+	}
+
+	@media (max-width: 420px) {
+		nav a {
+			padding: 0 0.35rem;
+			letter-spacing: 0.06em;
+		}
 	}
 </style>

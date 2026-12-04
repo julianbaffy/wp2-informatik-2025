@@ -34,6 +34,21 @@
         updateSearchParams(id);
     }
     
+    // Pfeiltasten wechseln zwischen den Kurs-Tabs (WAI-ARIA Tabs-Muster)
+    function handleTabKeydown(event: KeyboardEvent) {
+        const ids = courses.map((c: { courseID: string }) => c.courseID);
+        const index = ids.indexOf(currentPosition);
+        let next = -1;
+        if (event.key === 'ArrowRight') next = (index + 1) % ids.length;
+        else if (event.key === 'ArrowLeft') next = (index - 1 + ids.length) % ids.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = ids.length - 1;
+        if (next < 0) return;
+        event.preventDefault();
+        openTab(ids[next]);
+        document.getElementById(`tab-${ids[next]}`)?.focus();
+    }
+
     // Intersection-Observer for tab-controls sentinel
 
     let tabContainer: HTMLDivElement;
@@ -100,17 +115,17 @@
 	{/if}
 
     <div class="tab-controls sticky top-14 w-full h-auto relative z-20 overflow-hidden">
-		<div class="tab-buttons-inner w-full h-auto flex pb-4">
+		<div class="tab-buttons-inner w-full h-auto flex pb-4" role="tablist" aria-label="Kurse" tabindex="-1" onkeydown={handleTabKeydown}>
 			{#each courses as course}
-				<div class="button-container w-full text-center py-4 border-gray-400 z-15 {currentPosition === course.courseID ? 'border-x border-t rounded-t-[8px] bg-gradient-to-b from-white to-transparent' : 'border-b-1 hover:bg-gradient-to-t hover:from-white hover:to-transparent'} transition-opacity duration-200">
-					<GameTabsControls courseID={course.courseID} courseTeacher={course.teacher} isActive={currentPosition === course.courseID} smallButtons={smallButtons} openTab={openTab} />
+				<div class="button-container w-full text-center py-4 border-gray-400 z-15 {currentPosition === course.courseID ? 'border-x border-t rounded-t-[8px] bg-gradient-to-b from-white to-transparent' : 'border-b-1 hover:bg-gradient-to-t hover:from-white hover:to-transparent'} transition-colors duration-200">
+					<GameTabsControls courseID={course.courseID} courseTeacher={course.teacher} isActive={currentPosition === course.courseID} smallButtons={smallButtons} openTab={openTab} count={links.filter((l: any) => l.courseID === course.courseID && (l.downloadUrl || l.onlineUrl)).length} />
 				</div>
 			{/each}
 		</div>
 	</div>
     <div class="tab-content w-full">
         {#each courses as course, i}
-            <div id={course.courseID} class="tab-item {currentPosition === course.courseID ? 'block' : 'hidden'}">
+            <div id={course.courseID} role="tabpanel" aria-labelledby="tab-{course.courseID}" class="tab-item {currentPosition === course.courseID ? 'block' : 'hidden'}">
                 <GameGrid courseID={course.courseID} links={links} />
             </div>
         {/each}

@@ -1,153 +1,130 @@
 <script lang="ts">
-    let {courseID, courseTeacher, isActive, smallButtons, openTab }= $props()
-
-    let wasActive = $state(isActive);
-    let justActivated = $state(false);
-
-$effect(() => {
-    if (isActive && !wasActive) {
-        justActivated = true;
-        setTimeout(() => (justActivated = false), 300); // Dauer der Animation
-    }
-    wasActive = isActive;
-    })
-
+    let { courseID, courseTeacher, isActive, smallButtons, openTab, count = 0 } = $props();
 </script>
 
 <button
+    role="tab"
+    id="tab-{courseID}"
+    aria-selected={isActive}
+    tabindex={isActive ? 0 : -1}
+    aria-controls={courseID}
+    aria-label="Kurs {courseID} ({courseTeacher}), {count} {count === 1 ? 'Spiel' : 'Spiele'}"
     onclick={() => openTab(courseID)}
-    class="w-full -my-3 flex justify-center text-center items-center transition-all duration-200
-    {isActive ? 'active' : 'inactive'} {justActivated ? 'justActivated' : ''} {smallButtons ? 'smallButtons' : ''}"
-    >           
-            <div class="button-content games">
-                <div class="left-column">
-                    <span class="if">IF</span>
-                    <span class="teacher">{courseTeacher}</span>
-                </div>
-                <span class="course-id" data-active={isActive}>{courseID}</span>
-            </div>
+    class="tab-button w-full -my-3 flex flex-col justify-center text-center items-center
+    {isActive ? 'active' : 'inactive'} {smallButtons ? 'smallButtons' : ''}"
+>
+    <div class="button-content games" aria-hidden="true">
+        <div class="left-column">
+            <span class="if">IF</span>
+            <span class="teacher">{courseTeacher}</span>
+        </div>
+        <span class="course-id">{courseID}</span>
+    </div>
+    <span class="course-count" aria-hidden="true">{count} {count === 1 ? 'Spiel' : 'Spiele'}</span>
 </button>
 
 <style>
+.tab-button {
+    opacity: 0.7;
+    transition: opacity 200ms ease;
+}
 
-.button-content{
+.tab-button.active {
+    opacity: 1;
+}
+
+.button-content {
     display: flex;
     justify-content: center;
     align-items: center;
     width: 75px;
     gap: 8px;
-    transform: scale(0.93);
     margin-top: -2.2em;
     margin-bottom: -1.1em;
+    transform: scale(0.93);
+    transition: transform 200ms var(--ease-out);
 }
 
-.left-column{
+.tab-button.active .button-content {
+    transform: scale(1);
+}
+
+.left-column {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: end;
 }
 
-.if{
+.if {
     font-size: 60px;
     line-height: 0.6;
 }
 
-.teacher{
+.teacher {
     font-size: 35px;
     line-height: 0.35;
 }
 
 .course-id {
-  font-size: 115px;
-  font-weight: 700;
+    font-size: 115px;
+    font-weight: 700;
     display: flex;
     align-items: center;
     line-height: 1;
-  opacity: 0.8;
-  margin-top: -0.1em;
-}
-
-button:hover .course-id,
-.course-id[data-active="true"] {
-  color: var(--color-theme-1);
-  opacity: 0.8;
-  transition: color 0.3s ease, opacity 0.3s ease;
-}
-
-button:hover:not(.active) .course-id{
-    color: var(--color-theme-1);
-    opacity: 0.7;
-    transition: color 0.3s ease, opacity 0.3s ease;
-}
-
-button:hover:not(.active) {
     opacity: 0.8;
-    transition: opacity 0.3s ease;
+    margin-top: -0.1em;
+    transition: color 200ms ease;
 }
 
-.active{
-    opacity: 1;
+.tab-button.active .course-id {
+    color: var(--color-theme-1);
 }
 
-.inactive{
-    opacity: 0.7;
+.course-count {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    line-height: 1;
+    margin-top: 0.9em;
+    color: var(--color-text);
 }
 
-@keyframes scaleUp {
-	from { transform: scale(0.93);
-            opacity: 70%; }
-	to   { transform: scale(1);
-            opacity: 100%; }
-}
-@keyframes scaleDown {
-	from { transform: scale(1);
-            opacity: 100%; }
-	to   { transform: scale(0.93);
-            opacity: 70%; }
-}
+@media (hover: hover) and (pointer: fine) {
+    .tab-button:hover:not(.active) {
+        opacity: 0.85;
+    }
 
-/* ----- HOVER: Nur wenn NICHT aktiv ----- */
-button:hover:not(.active) .button-content {
-	animation: scaleUp 0.3s ease forwards;
-    opacity: 75;
+    .tab-button:hover:not(.active) .button-content {
+        transform: scale(1);
+    }
+
+    .tab-button:hover .course-id {
+        color: var(--color-theme-1);
+    }
 }
 
-/* ----- ACTIVE: Bleibt dauerhaft geslidet ----- */
-button.active .button-content {
-	transform: scale(1);
-    opacity: 100%;
-}
-
-/* --- Zurück-Animation bei Mouseleave (wenn NICHT active) --- */
-button:not(:hover):not(.active) .button-content {
-	animation: scaleDown 0.2s ease forwards;
-}
-
-
-button.justActivated .button-content {
-	animation: scaleUp 0.3s ease forwards;
+.tab-button:active .button-content {
+    transform: scale(0.95);
 }
 
 /* small Buttons */
-
-button.smallButtons .button-content {
+.tab-button.smallButtons .button-content {
     width: 60px;
     gap: 4px;
-    margin-left: 0px;
-    margin-right: 0px;
     margin-top: -1.3em;
     margin-bottom: -0.3em;
 }
 
-
-button.smallButtons .teacher {
+.tab-button.smallButtons .teacher {
     display: none;
 }
 
-button.smallButtons .course-id {
+.tab-button.smallButtons .course-id {
     font-size: 60px;
     margin-top: 0;
 }
 
+.tab-button.smallButtons .course-count {
+    margin-top: 0.4em;
+}
 </style>

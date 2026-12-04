@@ -140,7 +140,8 @@
 	.description {
 		flex: 1 1;
 		margin-bottom: 1.5em;
-		text-align: justify;
+		text-align: left;
+		hyphens: auto;
 	}
 
 	.info-box {

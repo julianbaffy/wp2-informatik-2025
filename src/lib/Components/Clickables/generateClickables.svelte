@@ -104,6 +104,9 @@
     }
 
     function explode(event: MouseEvent) {
+        // Klicks auf Links/Buttons gehören der Seite, nicht dem Hintergrundspiel
+        if ((event.target as Element | null)?.closest("a, button, input, select, textarea, label")) return;
+
         const bounds = canvasElement.getBoundingClientRect();
         const clickX = event.clientX - bounds.left;
         const clickY = event.clientY - bounds.top;
@@ -150,6 +153,11 @@
 
         const resizeObserver = new ResizeObserver(resizeCanvas);
         resizeObserver.observe(containerElement);
+        // Bei "Bewegung reduzieren" keine Dauerbewegung im Hintergrund
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            return () => resizeObserver.disconnect();
+        }
+
         window.addEventListener("click", explode);
         animationFrame = requestAnimationFrame(animate);
 

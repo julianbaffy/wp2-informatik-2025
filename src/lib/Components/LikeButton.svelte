@@ -67,11 +67,17 @@
 		display: inline-flex;
 		width: 1.5em;
 		height: 1.5em;
-		transition: transform 0.15s ease;
+		transition: transform 160ms var(--ease-out);
 	}
 
-	.heart-button:hover .icon {
-		transform: scale(1.075);
+	@media (hover: hover) and (pointer: fine) {
+		.heart-button:hover .icon {
+			transform: scale(1.075);
+		}
+	}
+
+	.heart-button:active .icon {
+		transform: scale(0.97);
 	}
 
 	.icon.pop {
@@ -86,7 +92,7 @@
 			transform: scale(1.25);
 		}
 		100% {
-			transform: scale(1.1);
+			transform: scale(1);
 		}
 	}
 

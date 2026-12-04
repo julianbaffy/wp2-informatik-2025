@@ -29,6 +29,9 @@
 	--color-text: rgba(0, 0, 0, 0.7);
 	--column-width: 42rem;
 	--column-margin-top: 4rem;
+	/* Einheitliche Kurven für alle Übergänge */
+	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+	--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 	font-family: var(--font-body);
 	color: var(--color-text);
 }
@@ -148,7 +151,8 @@ button:focus:not(:focus-visible) {
     box-shadow:
     0.235em 0.235em 0.588em rgba(0, 0, 0, 0.1)  /* standard */;
     font-size: 17px;
-	text-align: justify;
+	text-align: left;
+	hyphens: auto;
 }
 
 .content-box-dark {
@@ -163,100 +167,102 @@ button:focus:not(:focus-visible) {
     box-shadow:
     0.235em 0.235em 0.588em rgba(0, 0, 0, 0.225)  /* standard */;
     font-size: 17px;
-	text-align: justify;
+	text-align: left;
+	hyphens: auto;
 }
 
-	.link-button {
-		position: relative;
-		font-size:large;
-		margin-top: 1.5em;
-		height: 2.5em;
-		padding: 1em;
-		border: none;
-		border-radius: 2.5em;
-		cursor: pointer;
-		overflow: hidden;
-		transition: background-color 0.3s ease, color 0.3s ease;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		margin-inline: auto;
-		background-color: var(--color-bg-2);
-		color: #414040;
-	}
+/* Pill-Button (Startseite): Füllung wächst beim Hover von unten herein */
+.link-button {
+	position: relative;
+	font-size: large;
+	margin-top: 1.5em;
+	height: 2.5em;
+	padding: 1em;
+	border: 1.5px solid transparent;
+	border-radius: 2.5em;
+	cursor: pointer;
+	overflow: hidden;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	margin-inline: auto;
+	background-color: var(--color-bg-2);
+	color: #414040;
+	transition:
+		color 200ms ease,
+		border-color 200ms ease,
+		transform 160ms var(--ease-out);
+}
 
-	.link-button.dark{
+.link-button.dark {
+	color: var(--color-bg-2);
+	background-color: #414040;
+}
+
+.link-button::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background-color: #414040;
+	z-index: 1;
+	transform: scaleY(0);
+	transform-origin: bottom;
+	transition: transform 200ms var(--ease-out);
+}
+
+.link-button.dark::before {
+	background-color: var(--color-bg-2);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.link-button:hover {
 		color: var(--color-bg-2);
-		background-color: #414040;
+		border-color: currentColor;
 	}
-
 
 	.link-button.dark:hover {
 		color: #414040;
-		border: solid;
-		border-width: 1.5px;
 	}
 
-	.link-button:hover {
-		color: var(--color-bg-2);
-		border: solid;
-		border-width: 1.5px;
+	.link-button:hover::before {
+		transform: scaleY(1);
 	}
+}
 
+.link-button:active {
+	transform: scale(0.97);
+}
 
-	.link-button:before {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 0%;
-    background-color: #414040;
-    z-index: 1;
-    transition: height 0.3s ease;
-  }
-
-  .link-button.dark:before {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 0%;
-    background-color: var(--color-bg-2);
-    z-index: 1;
-    transition: height 0.3s ease;
-  }
-
-  .link-button:hover::before {
-    height: 100%;
-  }
-
-  .button-text {
+.button-text {
 	position: relative;
 	z-index: 2;
+}
+
+.icon-wrapper {
+	position: relative;
+	z-index: 2;
+	display: flex;
+}
+
+.icon-wrapper svg {
+	width: 1.5em;
+	height: 1.5em;
+	fill: currentColor;
+	color: inherit;
+}
+
+/* Weniger Bewegung: Positions-/Zoom-Animationen aus, Farbwechsel bleiben */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 1ms !important;
+		animation-iteration-count: 1 !important;
+		scroll-behavior: auto !important;
 	}
 
-  .link-button.inactive {
-    background-color:#f0f0f0;
-    color: #999;
-    filter: grayscale(100%);
-    opacity: 0.6;
-    cursor: not-allowed;
-    pointer-events: none;
-    box-shadow: inset 0 0 0.2em rgba(0, 0, 0, 0.1);
-  }
-
-  .icon-wrapper {
-    position: relative;
-    z-index: 2; /* wichtiger Punkt */
-    display: flex;
-  }
-
-  .icon-wrapper svg {
-    width: 1.5em;
-    height: 1.5em;
-    fill: currentColor;
-    color: inherit;
-    transition: color 0.3s ease;
-  }
+	.link-button,
+	.link-button::before {
+		transition-property: color, border-color, opacity !important;
+	}
+}

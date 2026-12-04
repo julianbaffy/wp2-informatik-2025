@@ -1,21 +1,7 @@
 <script lang="ts">
-	import { onMount } from "svelte";
 	import Spaceshooter from '$lib/images/Spaceshooter.jpg';
 	import DeviceMockups from "$lib/Components/Websites/DeviceMockups.svelte";
 	import GenerateClickables from '$lib/Components/Clickables/generateClickables.svelte';
-
-	let width = $state(0);
-
-	function updateSize() {
-    	width = window.innerWidth;
-  	}
-
-	onMount(() => {
-		window.scrollTo(0, 0);
-		updateSize();
-		window.addEventListener("resize", updateSize);
-		return () => window.removeEventListener("resize", updateSize);
-	});
 </script>
 
 <svelte:head>
@@ -38,7 +24,7 @@
 		<DeviceMockups />
 	</div>
 	<div class="description">
-		<h3 class="websites text-[27px] mb-6 md:mb-2 md:text-[29px]">Websites mit HTML und CSS</h3>
+		<h3 class="websites text-[24px] mb-6 md:mb-2 md:text-[26px]">Websites mit HTML und CSS</h3>
 		<p class="mt-3 md:text-[16px]">
 			Was passiert eigentlich im Browser? Wie funktioniert eine Website?
 			Mit HTML und CSS gestalten die Schülerinnen und Schüler Schritt für Schritt ihre eigene Website –
@@ -52,7 +38,7 @@
 
 <div class="content-box-dark flex justify-between m-4">
 	<div class="description md:pt-2">
-		<h3 class="games leading-10 md:leading-1 mb-6 text-[65px]">Spiele mit <!--<br class="block sm:hidden">--> Pygame Zero</h3>
+		<h3 class="games leading-10 md:leading-1 mb-6 text-[48px]">Spiele mit <!--<br class="block sm:hidden">--> Pygame Zero</h3>
 		<p class="mt-10">
 			Mit der Python-Bibliothek Pygame Zero entwickeln die Schülerinnen und Schüler ihr erstes eigenes Computerspiel.
 			Nach einem klassischen Spaceshooter entstehen eigene kreative Spielideen – programmiert mit Python und viel Fantasie.
@@ -77,6 +63,14 @@
 		justify-content: center;
 		align-items: center;
 		flex: 0.6;
+	}
+
+	/* Seitentitel klar größer als die Bereichsüberschriften */
+	h1 {
+		font-size: clamp(2.25rem, 6vw, 3.5rem);
+		font-weight: 600;
+		line-height: 1.15;
+		margin-bottom: 0.25em;
 	}
 
 	h3 {
