@@ -46,6 +46,9 @@
   .card {
     display: flex;
     flex-direction: column;
+    /* Der Tab-Bereich der Spieleseite hat pointer-events: none (Hintergrundspiel),
+       daher Karten explizit wieder klick- und hoverbar machen. */
+    pointer-events: auto;
     background-color: rgba(255, 255, 255, 0.55);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
@@ -57,7 +60,9 @@
       box-shadow 200ms var(--ease-out);
   }
 
-  @media (hover: hover) and (pointer: fine) {
+  /* Zoom nur bei breitem Fenster – im schmalen 2-Spalten-Layout ragt die
+     Karte sonst über den Rand bzw. in die Nachbarkarte. */
+  @media (hover: hover) and (pointer: fine) and (min-width: 600px) {
     .card:hover {
       transform: scale(1.03);
       box-shadow: 0 0.8em 2em rgba(0, 0, 0, 0.18);
@@ -109,7 +114,8 @@
     font-weight: 700;
     line-height: 1.25;
     color: var(--color-text);
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+    hyphens: auto;
   }
 
   .card-body p {
@@ -172,7 +178,18 @@
       gap: 0.5em;
     }
 
+    /* Name bekommt die volle Breite, Herz und Aktionen rutschen darunter */
+    .title-row {
+      flex-wrap: wrap;
+      row-gap: 0.3em;
+    }
+
+    .title-row :global(.heart-button) {
+      padding-left: 0;
+    }
+
     .card-body h3 {
+      flex-basis: 100%;
       font-size: 0.95em;
     }
 
