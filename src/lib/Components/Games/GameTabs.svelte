@@ -20,7 +20,10 @@
         replaceState(newUrl, { replaceState: true, keepFocus: true, noScroll: true });
     }
 
-    function openTab(id: string){
+    // updateUrl = false beim ersten Laden: replaceState darf erst aufgerufen
+    // werden, wenn der SvelteKit-Router fertig initialisiert ist – sonst wirft
+    // es einen Fehler, der u. a. das Laden der Like-Zähler abbricht.
+    function openTab(id: string, updateUrl = true){
         currentPosition=id;
         var i;
         var x = document.getElementsByClassName("tab-item") as HTMLCollectionOf<HTMLElement>;
@@ -31,7 +34,7 @@
         if (el) {
             el.style.display = "block";
         }
-        updateSearchParams(id);
+        if (updateUrl) updateSearchParams(id);
     }
     
     // Pfeiltasten wechseln zwischen den Kurs-Tabs (WAI-ARIA Tabs-Muster)
@@ -61,7 +64,7 @@
         // 1. StartPosition aus Props
         if (startPosition !== 'auto') {
             currentPosition = startPosition;
-            openTab(startPosition);
+            openTab(startPosition, false);
             resolved = true;
         }
         
@@ -71,7 +74,7 @@
             const param = params.get('course');
             if (param) {
                 currentPosition = param;
-                openTab(param);
+                openTab(param, false);
                 resolved = true;
             }
         }
@@ -81,7 +84,7 @@
                 for (let course of courses) {
                     if (links.some((link: WebsiteLink) => link.courseID === course.courseID)) {
                         currentPosition = course.courseID;
-                        openTab(course.courseID);
+                        openTab(course.courseID, false);
                         resolved = true;
                         break;
                     }
@@ -91,7 +94,7 @@
          // 4. Fallback: erster Kurs
         if (!resolved && courses.length > 0) {
             currentPosition = courses[0].courseID;
-            openTab(currentPosition);
+            openTab(currentPosition, false);
         }
 
 		function checkSticky() {
