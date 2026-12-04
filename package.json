@@ -5,10 +5,8 @@
 	"type": "module",
 	"scripts": {
 		"generate:links": "node scripts/generate-links.js",
-
 		"predev": "npm run generate:links",
-  		"prebuild": "npm run generate:links",
-
+		"prebuild": "npm run generate:links",
 		"dev": "vite dev",
 		"build": "vite build",
 		"preview": "vite preview",
@@ -22,6 +20,7 @@
 	},
 	"devDependencies": {
 		"@fontsource/fira-mono": "^5.3.0",
+		"@fontsource/source-code-pro": "^5.3.1",
 		"@neoconfetti/svelte": "^2.2.2",
 		"@skeletonlabs/skeleton": "^5.0.1",
 		"@skeletonlabs/skeleton-svelte": "^5.0.1",

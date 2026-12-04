@@ -1,4 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans&family=Source+Code+Pro:wght@400;700&display=swap');
+/* Schriften lokal ausliefern (keine Verbindung zu Google Fonts) */
+@import '@fontsource/source-code-pro/400.css';
+@import '@fontsource/source-code-pro/700.css';
 @import '@fontsource/fira-mono';
 @import 'tailwindcss';
 @plugin '@tailwindcss/forms';

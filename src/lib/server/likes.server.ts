@@ -14,7 +14,7 @@ export type LikeInfo = { count: number; voted: boolean };
  */
 export async function getLikeInfoForIds(
 	ids: string[],
-	voterId: string
+	voterId: string | undefined
 ): Promise<Record<string, LikeInfo>> {
 	if (ids.length === 0) return {};
 
@@ -32,8 +32,10 @@ export async function getLikeInfoForIds(
 	// 2. Roundtrip: pro ID prüfen, ob diese*r Voter*in in der aktuellen Epoche
 	// schon abgestimmt hat (Reset erhöht die Epoche -> alte "voted"-Einträge
 	// werden dadurch automatisch ungültig, ohne dass wir sie löschen müssen).
-	const voteCheckKeys = ids.map((id) => votedKey(id, epochs[id], voterId));
-	const voteCheckValues = await redis.mget<(string | null)[]>(...voteCheckKeys);
+	// Ohne Voter-Cookie (noch nie geklickt) kann nichts abgestimmt sein.
+	const voteCheckValues: (string | null)[] = voterId
+		? await redis.mget<(string | null)[]>(...ids.map((id) => votedKey(id, epochs[id], voterId)))
+		: ids.map(() => null);
 
 	const result: Record<string, LikeInfo> = {};
 	ids.forEach((id, i) => {

@@ -30,7 +30,7 @@
 
 	<footer>
 		<div>
-			<a href="/impress">Impressum</a>
+			<a href="/impress">Impressum &amp; Datenschutz</a>
 		</div>
 	</footer>
 

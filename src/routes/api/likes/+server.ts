@@ -5,7 +5,7 @@ import {
 	getVisibleHeartsCourses,
 	toggleVote
 } from '$lib/server/likes.server';
-import { getOrCreateVoterId } from '$lib/server/voter.server';
+import { getOrCreateVoterId, getVoterId } from '$lib/server/voter.server';
 import gameLinksData from '$lib/generated/games/games.json';
 import websiteLinksData from '$lib/generated/websites/links.json';
 import type { GameLink, WebsiteLink } from '$lib/types/customTypes';
@@ -24,7 +24,8 @@ function allIds(): string[] {
  * Admin-Bereich aktiviert wurde (spart einen zusätzlichen Poll-Request).
  */
 export const GET: RequestHandler = async ({ cookies }) => {
-	const voterId = getOrCreateVoterId(cookies);
+	// Nur lesen: Das Anzeigen der Zähler setzt kein Cookie.
+	const voterId = getVoterId(cookies);
 	const [likes, heartsVisible] = await Promise.all([
 		getLikeInfoForIds(allIds(), voterId),
 		getVisibleHeartsCourses()
