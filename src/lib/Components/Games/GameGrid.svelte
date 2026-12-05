@@ -135,16 +135,19 @@
 
   .link-container {
     display: flex;
-    gap: 0.6em;
+    /* Abstand >= 12px, damit sich die vergrößerten Trefferflächen nicht überlappen */
+    gap: 12px;
   }
 
+  /* Sichtbar 32px, Trefferfläche per ::after aber 44 x 44px (Touch-Mindestgröße) */
   .icon-button {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 2.6em;
-    height: 2.6em;
-    border-radius: 0.7em;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
     border: 1.5px solid #333;
     background: rgba(255, 255, 255, 0.6);
     color: var(--color-text);
@@ -153,6 +156,18 @@
       background-color 150ms ease,
       color 150ms ease,
       transform 160ms var(--ease-out);
+  }
+
+  .icon-button::after {
+    content: "";
+    position: absolute;
+    /* rechnet ab Innenkante des 1,5px-Rahmens: 29px + 2 x 7,5px = 44px */
+    inset: -7.5px;
+  }
+
+  .icon-button :global(svg) {
+    width: 18px;
+    height: 18px;
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -187,11 +202,6 @@
 
     .card-body h3 {
       font-size: 0.95em;
-    }
-
-    .icon-button {
-      width: 2.4em;
-      height: 2.4em;
     }
   }
 </style>
