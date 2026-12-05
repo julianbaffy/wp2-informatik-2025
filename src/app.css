@@ -253,6 +253,62 @@ button:focus:not(:focus-visible) {
 	color: inherit;
 }
 
+/* Tooltip für Icon-Buttons: <a data-tooltip="Text">. Erscheint beim Hover
+   verzögert (kein Aufblitzen beim Drüberfahren), verschwindet sofort und
+   bei Tastaturfokus ohne Verzögerung. Linksbündig über dem Button, damit er
+   in Karten mit overflow: hidden nicht am linken Rand abgeschnitten wird. */
+[data-tooltip] {
+	position: relative;
+}
+
+[data-tooltip]::before {
+	content: attr(data-tooltip);
+	position: absolute;
+	left: 0;
+	bottom: calc(100% + 8px);
+	z-index: 20;
+	padding: 4px 8px;
+	border-radius: 6px;
+	background: rgba(27, 31, 59, 0.94);
+	color: #fff;
+	font-family: var(--font-body);
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.3;
+	white-space: nowrap;
+	pointer-events: none;
+	opacity: 0;
+	transform: translateY(2px) scale(0.97);
+	transform-origin: bottom left;
+	/* Ausblenden: sofort und schnell */
+	transition:
+		opacity 100ms ease,
+		transform 100ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+	[data-tooltip]:hover::before {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+		/* Einblenden: erst nach kurzer Verweildauer */
+		transition:
+			opacity 125ms var(--ease-out) 500ms,
+			transform 125ms var(--ease-out) 500ms;
+	}
+}
+
+[data-tooltip]:focus-visible::before {
+	opacity: 1;
+	transform: translateY(0) scale(1);
+}
+
+/* Variante für Buttons am rechten Kartenrand (z. B. Like-Herz) */
+[data-tooltip-align='right']::before {
+	left: auto;
+	right: 0;
+	transform-origin: bottom right;
+}
+
 /* Weniger Bewegung: Positions-/Zoom-Animationen aus, Farbwechsel bleiben */
 @media (prefers-reduced-motion: reduce) {
 	*,
@@ -266,5 +322,9 @@ button:focus:not(:focus-visible) {
 	.link-button,
 	.link-button::before {
 		transition-property: color, border-color, opacity !important;
+	}
+
+	[data-tooltip]::before {
+		transform: none !important;
 	}
 }

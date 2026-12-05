@@ -253,7 +253,7 @@
                 href={link.onlineUrl}
                 target="_blank"
                 rel="noopener"
-                title="Online spielen"
+                data-tooltip="Online spielen"
                 aria-label="{link.title} online spielen"
               >
                 <span class="icon-wrapper"><OnlineGaming /></span>
@@ -264,7 +264,7 @@
                 class="icon-button"
                 href={link.downloadUrl}
                 download="Pygame von {link.title}"
-                title="Herunterladen"
+                data-tooltip="Spiel herunterladen"
                 aria-label="{link.title} herunterladen"
               >
                 <span class="icon-wrapper"><Download1 /></span>

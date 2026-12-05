@@ -219,7 +219,7 @@
               href={link.url}
               target="_blank"
               rel="noopener"
-              title="In neuem Tab öffnen"
+              data-tooltip="In neuem Tab öffnen"
               aria-label="Website von {link.title} in neuem Tab öffnen"
             >
               <ArrowToIcon />

@@ -27,7 +27,9 @@
 	disabled={pending}
 	onclick={handleClick}
 	aria-pressed={likeInfo(id).voted}
-	title={likeInfo(id).voted ? 'Gefällt mir entfernen' : 'Gefällt mir'}
+	aria-label="Gefällt mir"
+	data-tooltip={likeInfo(id).voted ? 'Gefällt mir nicht mehr' : 'Gefällt mir'}
+	data-tooltip-align="right"
 >
 	<span class="icon" class:pop={popping}><HeartIcon filled={likeInfo(id).voted} /></span>
 	<span class="count">{likeInfo(id).count}</span>
