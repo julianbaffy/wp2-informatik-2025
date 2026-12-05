@@ -121,7 +121,7 @@
 		<div class="tab-buttons-inner w-full h-auto flex pb-4" role="tablist" aria-label="Kurse" tabindex="-1" onkeydown={handleTabKeydown}>
 			{#each courses as course}
 				<div class="button-container w-full text-center py-4 border-gray-400 z-15 {currentPosition === course.courseID ? 'border-x border-t rounded-t-[8px] bg-gradient-to-b from-white to-transparent' : 'border-b-1 hover:bg-gradient-to-t hover:from-white hover:to-transparent'} transition-colors duration-200">
-					<GameTabsControls courseID={course.courseID} courseTeacher={course.teacher} isActive={currentPosition === course.courseID} smallButtons={smallButtons} openTab={openTab} count={links.filter((l: any) => l.courseID === course.courseID && (l.downloadUrl || l.onlineUrl)).length} />
+					<GameTabsControls courseID={course.courseID} courseTeacher={course.teacher} isActive={currentPosition === course.courseID} smallButtons={smallButtons} openTab={openTab} />
 				</div>
 			{/each}
 		</div>

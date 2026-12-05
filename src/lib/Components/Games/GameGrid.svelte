@@ -101,7 +101,7 @@
   .title-row {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     gap: 0.5em;
   }
 
@@ -115,7 +115,8 @@
     line-height: 1.25;
     color: var(--color-text);
     overflow-wrap: break-word;
-    hyphens: auto;
+    /* Namen nicht per Silbentrennung zerteilen */
+    hyphens: manual;
   }
 
   .card-body p {
@@ -178,18 +179,13 @@
       gap: 0.5em;
     }
 
-    /* Name bekommt die volle Breite, Herz und Aktionen rutschen darunter */
-    .title-row {
-      flex-wrap: wrap;
-      row-gap: 0.3em;
-    }
-
+    /* Herz bleibt oben rechts, ein langer Name bricht daneben um */
     .title-row :global(.heart-button) {
-      padding-left: 0;
+      padding-right: 0;
+      gap: 0.25em;
     }
 
     .card-body h3 {
-      flex-basis: 100%;
       font-size: 0.95em;
     }
 

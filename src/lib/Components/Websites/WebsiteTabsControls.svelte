@@ -1,5 +1,5 @@
 <script lang="ts">
-    let { courseID, courseTeacher, isActive, smallButtons, openTab, count = 0 } = $props();
+    let { courseID, courseTeacher, isActive, smallButtons, openTab } = $props();
 </script>
 
 <button
@@ -8,9 +8,9 @@
     aria-selected={isActive}
     tabindex={isActive ? 0 : -1}
     aria-controls={courseID}
-    aria-label="Kurs {courseID} ({courseTeacher}), {count} {count === 1 ? 'Website' : 'Websites'}"
+    aria-label="Kurs {courseID} ({courseTeacher})"
     onclick={() => openTab(courseID)}
-    class="tab-button w-full -my-3 flex flex-col justify-center text-center items-center
+    class="tab-button w-full -my-3 flex justify-center text-center items-center
     {isActive ? 'active' : 'inactive'} {smallButtons ? 'smallButtons' : ''}"
 >
     <div class="flex justify-center items-center" aria-hidden="true">
@@ -50,7 +50,6 @@
             <path d="M 100 50 L 0 100" />
         </svg>
     </div>
-    <span class="course-count" aria-hidden="true">{count} {count === 1 ? 'Website' : 'Websites'}</span>
 </button>
 
 <style>
@@ -105,13 +104,6 @@
     color: var(--color-theme-1);
 }
 
-.course-count {
-    font-family: var(--font-body);
-    font-size: 0.75rem;
-    line-height: 1;
-    margin-top: 0.5em;
-    color: var(--color-text);
-}
 
 /* Klammern < > gleiten beim Hover/aktiven Tab nach außen */
 .bracket {

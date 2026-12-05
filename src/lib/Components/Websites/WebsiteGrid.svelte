@@ -98,7 +98,7 @@
   .title-row {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     gap: 0.5em;
   }
 
@@ -112,7 +112,8 @@
     line-height: 1.25;
     color: var(--color-text);
     overflow-wrap: break-word;
-    hyphens: auto;
+    /* Namen nicht per Silbentrennung zerteilen */
+    hyphens: manual;
   }
 
   .card-body p {
@@ -133,6 +134,10 @@
   .arrow-button {
     position: relative;
     z-index: 2;
+  }
+
+  .link-row {
+    display: flex;
   }
 
   .arrow-button {
@@ -171,23 +176,14 @@
       padding: 0.6em 0.7em 0.7em;
     }
 
-    /* Name bekommt die volle Breite, Herz und Aktionen rutschen darunter */
-    .title-row {
-      flex-wrap: wrap;
-      row-gap: 0.3em;
-    }
-
+    /* Herz bleibt oben rechts, ein langer Name bricht daneben um */
     .title-row :global(.heart-button) {
-      padding-left: 0;
+      padding-right: 0;
+      gap: 0.25em;
     }
 
     .card-body h3 {
-      flex-basis: 100%;
       font-size: 0.95em;
-    }
-
-    .arrow-button {
-      margin-left: auto;
     }
   }
 </style>
@@ -213,6 +209,11 @@
             {#if showHeartsFor(link.courseID, 'websites')}
               <LikeButton id={link.id} courseID={link.courseID} />
             {/if}
+          </div>
+          {#if link.description}
+            <p>{link.description}</p>
+          {/if}
+          <div class="link-row">
             <a
               class="arrow-button"
               href={link.url}
@@ -224,9 +225,6 @@
               <ArrowToIcon />
             </a>
           </div>
-          {#if link.description}
-            <p>{link.description}</p>
-          {/if}
         </div>
       </article>
     {/each}

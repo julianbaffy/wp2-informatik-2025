@@ -1,5 +1,5 @@
 <script lang="ts">
-    let { courseID, courseTeacher, isActive, smallButtons, openTab, count = 0 } = $props();
+    let { courseID, courseTeacher, isActive, smallButtons, openTab } = $props();
 </script>
 
 <button
@@ -8,9 +8,9 @@
     aria-selected={isActive}
     tabindex={isActive ? 0 : -1}
     aria-controls={courseID}
-    aria-label="Kurs {courseID} ({courseTeacher}), {count} {count === 1 ? 'Spiel' : 'Spiele'}"
+    aria-label="Kurs {courseID} ({courseTeacher})"
     onclick={() => openTab(courseID)}
-    class="tab-button w-full -my-3 flex flex-col justify-center text-center items-center
+    class="tab-button w-full -my-3 flex justify-center text-center items-center
     {isActive ? 'active' : 'inactive'} {smallButtons ? 'smallButtons' : ''}"
 >
     <div class="button-content games" aria-hidden="true">
@@ -20,7 +20,6 @@
         </div>
         <span class="course-id">{courseID}</span>
     </div>
-    <span class="course-count" aria-hidden="true">{count} {count === 1 ? 'Spiel' : 'Spiele'}</span>
 </button>
 
 <style>
@@ -81,13 +80,6 @@
     color: var(--color-theme-1);
 }
 
-.course-count {
-    font-family: var(--font-body);
-    font-size: 0.75rem;
-    line-height: 1;
-    margin-top: 0.9em;
-    color: var(--color-text);
-}
 
 @media (hover: hover) and (pointer: fine) {
     .tab-button:hover:not(.active) {
@@ -124,7 +116,4 @@
     margin-top: 0;
 }
 
-.tab-button.smallButtons .course-count {
-    margin-top: 0.4em;
-}
 </style>
