@@ -99,10 +99,19 @@
   }
 
   .title-row {
+    /* Höhe einer Titelzeile (font-size x line-height des h3) */
+    --title-line: calc(1.25em * 1.25);
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: 0.5em;
+  }
+
+  /* Herz genau so hoch wie eine Titelzeile -> Mittelachse auf der ersten Zeile */
+  .title-row :global(.heart-button) {
+    height: var(--title-line);
+    padding-top: 0;
+    padding-bottom: 0;
   }
 
   .card-body h3 {
@@ -110,7 +119,7 @@
     min-width: 0;
     margin: 0;
     padding: 0;
-    font-size: 1.1em;
+    font-size: 1.25em;
     font-weight: 700;
     line-height: 1.25;
     color: var(--color-text);
@@ -195,13 +204,25 @@
     }
 
     /* Herz bleibt oben rechts, ein langer Name bricht daneben um */
+    .title-row {
+      --title-line: calc(1em * 1.25);
+      gap: 0.35em;
+    }
+
     .title-row :global(.heart-button) {
+      padding-left: 0;
       padding-right: 0;
-      gap: 0.25em;
+      gap: 0.2em;
+    }
+
+    /* Kompakteres Herz, damit lange Vornamen nicht mitten im Wort brechen */
+    .title-row :global(.heart-button .icon) {
+      width: 1.25em;
+      height: 1.25em;
     }
 
     .card-body h3 {
-      font-size: 0.95em;
+      font-size: 1em;
     }
   }
 </style>
