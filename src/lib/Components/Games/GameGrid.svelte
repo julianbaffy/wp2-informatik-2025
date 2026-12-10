@@ -162,7 +162,7 @@
     width: 32px;
     height: 32px;
     border-radius: 9px;
-    border: 1.5px solid #333;
+    border: none;
     background: rgba(255, 255, 255, 0.6);
     color: var(--color-text);
     text-decoration: none;
@@ -179,13 +179,13 @@
   .icon-button::after {
     content: "";
     position: absolute;
-    /* rechnet ab Innenkante des 1,5px-Rahmens: 29px + 2 x 7,5px = 44px */
-    inset: -7.5px;
+    /* ohne Rahmen: 32px + 2 x 6px = 44px */
+    inset: -6px;
   }
 
   .icon-button :global(svg) {
-    width: 18px;
-    height: 18px;
+    width: 22px;
+    height: 22px;
   }
 
   @media (hover: hover) and (pointer: fine) {
