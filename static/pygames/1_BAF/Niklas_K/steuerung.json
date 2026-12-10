@@ -1,0 +1,14 @@
+[
+  {
+    "tasten": [
+      "Maus"
+    ],
+    "text": "Buttons im Menü anklicken"
+  },
+  {
+    "tasten": [
+      "Leertaste"
+    ],
+    "text": "Block absetzen"
+  }
+]

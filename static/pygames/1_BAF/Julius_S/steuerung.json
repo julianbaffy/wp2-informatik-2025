@@ -1,0 +1,26 @@
+[
+  {
+    "tasten": [
+      "W",
+      "A",
+      "S",
+      "D"
+    ],
+    "text": "Raumschiff bewegen"
+  },
+  {
+    "tasten": [
+      "↑",
+      "←",
+      "↓",
+      "→"
+    ],
+    "text": "Raumschiff in diese Richtung drehen"
+  },
+  {
+    "tasten": [
+      "Leertaste"
+    ],
+    "text": "Schießen (solange Munition übrig ist)"
+  }
+]

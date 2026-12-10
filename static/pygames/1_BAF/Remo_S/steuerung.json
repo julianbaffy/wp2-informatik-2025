@@ -1,0 +1,17 @@
+[
+  {
+    "tasten": [
+      "Leertaste"
+    ],
+    "text": "Spiel starten"
+  },
+  {
+    "tasten": [
+      "↑",
+      "←",
+      "↓",
+      "→"
+    ],
+    "text": "Mungo bewegen"
+  }
+]

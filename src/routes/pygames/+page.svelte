@@ -56,8 +56,8 @@
 				<li>das Verwenden von <strong> Listen und for-Schleifen</strong></li>
 			</ul>
 
-		<p>Neben dem Programmieren steht auch das kreative Game Design im Mittelpunkt –
-			von der Steuerung über den Sound bis hin zu eigenen Grafiken.</p>
+		<p>Neben dem Programmieren wirkt auch das kreative Game Design motivierend: von der Steuerung über die Anlage verschiedener Levels (Variablen für State
+		), bis hin zu eigenen Grafiken.</p>
 	</div>
 
 	<div class="info-box content-box-dark" style="pointer-events: auto;">

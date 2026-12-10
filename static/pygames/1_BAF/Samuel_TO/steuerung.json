@@ -1,0 +1,17 @@
+[
+  {
+    "tasten": [
+      "↑",
+      "←",
+      "↓",
+      "→"
+    ],
+    "text": "Richtung der Schlange ändern"
+  },
+  {
+    "tasten": [
+      "Leertaste"
+    ],
+    "text": "Nach Game Over neu starten"
+  }
+]

@@ -1,4 +1,4 @@
-import { readdir, stat, writeFile, mkdir } from "fs/promises";
+import { readdir, stat, writeFile, mkdir, readFile } from "fs/promises";
 import path from "path";
 import { fileURLToPath } from "url";
 
@@ -22,6 +22,28 @@ async function findThumbnailUrl(studentPath, urlPrefix) {
     } catch {}
   }
   return undefined;
+}
+
+// Optionale Steuerungsanleitung: steuerung.json im Spielordner,
+// Format: [{ "tasten": ["←", "→"], "text": "Figur bewegen" }, ...]
+async function readControls(studentPath) {
+  let raw;
+  try {
+    raw = await readFile(path.join(studentPath, "steuerung.json"), "utf-8");
+  } catch {
+    return null;
+  }
+  try {
+    const data = JSON.parse(raw);
+    const valid =
+      Array.isArray(data) &&
+      data.every((e) => Array.isArray(e.tasten) && e.tasten.every((t) => typeof t === "string") && typeof e.text === "string");
+    if (!valid) throw new Error("erwartet: [{ tasten: [...], text: \"...\" }]");
+    return data;
+  } catch (err) {
+    console.warn(`⚠️ Ungültige steuerung.json in "${studentPath}": ${err.message}`);
+    return null;
+  }
 }
 
 async function generateStudentPagesLinks() {
@@ -135,7 +157,8 @@ async function generateGameLinks() {
       // Stabile ID, unabhängig davon ob/welche URL-Variante vorhanden ist –
       // wird u. a. für die Like-Zähler verwendet.
       const id = `${courseFolder}/${studentDir}`;
-      games.push({ id, courseID, teacher, title, downloadUrl, onlineUrl, thumbnailUrl });
+      const controls = await readControls(studentPath);
+      games.push({ id, courseID, teacher, title, downloadUrl, onlineUrl, thumbnailUrl, controls });
     }
   }
 

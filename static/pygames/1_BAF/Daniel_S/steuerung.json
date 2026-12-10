@@ -1,0 +1,14 @@
+[
+  {
+    "tasten": [
+      "↑"
+    ],
+    "text": "Gedrückt halten: nach oben fliegen"
+  },
+  {
+    "tasten": [
+      "Leertaste"
+    ],
+    "text": "Nach Game Over neu starten"
+  }
+]

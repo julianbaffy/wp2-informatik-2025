@@ -2,6 +2,8 @@
   import type { GameLink } from "$lib/types/customTypes";
   import Download1 from "$lib/images/download1.svelte";
   import OnlineGaming from "$lib/images/online-gaming.svelte";
+  import KeyboardIcon from "$lib/images/keyboard.svelte";
+  import GameControlsDialog from "./GameControlsDialog.svelte";
   import LikeButton from "../LikeButton.svelte";
   import { showHeartsFor } from "$lib/stores/likes.svelte";
   import GamesThumbnailFallback from "$lib/images/GamesThumbnailFallback.png";
@@ -14,6 +16,9 @@
       .filter((link) => link.courseID === courseID && (link.downloadUrl || link.onlineUrl))
       .sort((a, b) => a.title.localeCompare(b.title))
   );
+
+  // Spiel, dessen Steuerung gerade im Fenster angezeigt wird
+  let controlsGame: GameLink | null = $state(null);
 
   function handleImgError(event: Event) {
     (event.currentTarget as HTMLImageElement).src = GamesThumbnailFallback;
@@ -161,6 +166,10 @@
     background: rgba(255, 255, 255, 0.6);
     color: var(--color-text);
     text-decoration: none;
+    /* auch für <button> (Steuerung) */
+    padding: 0;
+    font: inherit;
+    cursor: pointer;
     transition:
       background-color 150ms ease,
       color 150ms ease,
@@ -291,9 +300,23 @@
                 <span class="icon-wrapper"><Download1 /></span>
               </a>
             {/if}
+            {#if link.controls?.length}
+              <button
+                type="button"
+                class="icon-button"
+                data-tooltip="Steuerung"
+                aria-label="Steuerung von {link.title} anzeigen"
+                aria-haspopup="dialog"
+                onclick={() => (controlsGame = link)}
+              >
+                <span class="icon-wrapper"><KeyboardIcon /></span>
+              </button>
+            {/if}
           </div>
         </div>
       </article>
     {/each}
   {/if}
 </div>
+
+<GameControlsDialog bind:game={controlsGame} />

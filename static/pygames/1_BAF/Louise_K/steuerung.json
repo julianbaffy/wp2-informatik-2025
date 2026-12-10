@@ -1,0 +1,20 @@
+[
+  {
+    "tasten": [
+      "↑",
+      "←",
+      "↓",
+      "→"
+    ],
+    "text": "Mitarbeiter 1 bewegen"
+  },
+  {
+    "tasten": [
+      "W",
+      "A",
+      "S",
+      "D"
+    ],
+    "text": "Mitarbeiter 2 bewegen"
+  }
+]

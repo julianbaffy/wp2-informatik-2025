@@ -1,0 +1,16 @@
+[
+  {
+    "tasten": [
+      "W",
+      "S"
+    ],
+    "text": "Linker Schläger hoch und runter"
+  },
+  {
+    "tasten": [
+      "↑",
+      "↓"
+    ],
+    "text": "Rechter Schläger hoch und runter"
+  }
+]

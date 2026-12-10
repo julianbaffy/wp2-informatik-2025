@@ -1,0 +1,15 @@
+[
+  {
+    "tasten": [
+      "↑",
+      "↓"
+    ],
+    "text": "Raumschiff hoch und runter steuern"
+  },
+  {
+    "tasten": [
+      "Leertaste"
+    ],
+    "text": "Rakete abfeuern (solange Raketen übrig sind)"
+  }
+]

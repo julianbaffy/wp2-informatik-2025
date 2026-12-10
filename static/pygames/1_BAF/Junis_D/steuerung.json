@@ -1,0 +1,29 @@
+[
+  {
+    "tasten": [
+      "↑"
+    ],
+    "text": "Gedrückt halten: nach oben steigen, loslassen: sinken"
+  },
+  {
+    "tasten": [
+      "↓"
+    ],
+    "text": "Nach Game Over neu starten"
+  },
+  {
+    "tasten": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "text": "Nach Game Over: Schwierigkeit wählen (leicht bis unmöglich)"
+  },
+  {
+    "tasten": [
+      "P"
+    ],
+    "text": "Nach Game Over: Übungsmodus an/aus"
+  }
+]

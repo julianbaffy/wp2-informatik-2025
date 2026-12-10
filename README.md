@@ -44,6 +44,23 @@ To add a new, empty course, you have to save any file in it (e. g. just 'empty.h
     - a directory named `web` containing an `index.html` (e. g. a pygbag build) → linked on the `play online` button and opened in a new tab
   - A directory without either of them is ignored.
   - Optional: `thumbnail.png`, `thumbnail.jpg` or `thumbnail.jpeg` is shown as preview image on the card. </br>
+  - Optional: `steuerung.json` describes the game's controls. If present, the card gets a third button (keyboard icon, tooltip "Steuerung") that opens a dialog listing the keys and what they do. Without the file (or with an invalid one) the button is simply not shown; an invalid file only logs a warning in `generate-links.js`.
+
+### Controls (`steuerung.json`)
+An array of rows; each row shows its keys side by side, followed by a short description:
+```json
+[
+  { "tasten": ["W", "A", "S", "D"], "text": "Spieler 1 bewegen" },
+  { "tasten": ["Leertaste"], "text": "Schießen" },
+  { "tasten": ["Maus"], "text": "Klicken: Rakete abfeuern" }
+]
+```
+How a key label is drawn (`src/lib/Components/Games/KeyCap.svelte`):
+- exactly one character (letter, digit, arrow `←` `↑` `→` `↓`) → square key (`src/lib/images/keys/key.webp`)
+- anything longer (`Leertaste`, `Enter`, `Shift links`, `Num 0`, …) → wide key (`src/lib/images/keys/key-wide.webp`)
+- `Maus` → mouse symbol
+
+Keep labels short and in German, and keep the text to one short line. The dialog itself is `GameControlsDialog.svelte` (one shared `<dialog>` for the whole grid); on narrow phones (≤ 420px) keys and description are stacked.
 
 2. Deploy by pushing the commit to GitHub (the site will be automatically deployed via Vercel). Locally run `npm run dev`.
 
@@ -74,7 +91,8 @@ They save the different courses, in which each project has been carried out.
     "title": "Student A",
     "downloadUrl": "/pygames/1_EXAMPLE/Student_A/download.zip", // or null
     "onlineUrl": "/pygames/1_EXAMPLE/Student_A/web/index.html", // or null
-    "thumbnailUrl": "/pygames/1_EXAMPLE/Student_A/thumbnail.png" // or undefined
+    "thumbnailUrl": "/pygames/1_EXAMPLE/Student_A/thumbnail.png", // or undefined
+    "controls": [ { "tasten": ["←", "→"], "text": "Figur bewegen" } ] // content of steuerung.json, or null
   },
   ...
 ]

@@ -6,7 +6,22 @@
     "title": "Arian C",
     "downloadUrl": "/pygames/1_BAF/Arian_C/download.zip",
     "onlineUrl": "/pygames/1_BAF/Arian_C/web/index.html",
-    "thumbnailUrl": "/pygames/1_BAF/Arian_C/thumbnail.png"
+    "thumbnailUrl": "/pygames/1_BAF/Arian_C/thumbnail.png",
+    "controls": [
+      {
+        "tasten": [
+          "↑",
+          "↓"
+        ],
+        "text": "Raumschiff hoch und runter steuern"
+      },
+      {
+        "tasten": [
+          "Leertaste"
+        ],
+        "text": "Rakete abfeuern (solange Raketen übrig sind)"
+      }
+    ]
   },
   {
     "id": "1_BAF/Daniel_M",
@@ -15,7 +30,21 @@
     "title": "Daniel M",
     "downloadUrl": "/pygames/1_BAF/Daniel_M/download.zip",
     "onlineUrl": "/pygames/1_BAF/Daniel_M/web/index.html",
-    "thumbnailUrl": "/pygames/1_BAF/Daniel_M/thumbnail.png"
+    "thumbnailUrl": "/pygames/1_BAF/Daniel_M/thumbnail.png",
+    "controls": [
+      {
+        "tasten": [
+          "↑"
+        ],
+        "text": "Gedrückt halten: nach oben steigen, loslassen: sinken"
+      },
+      {
+        "tasten": [
+          "Leertaste"
+        ],
+        "text": "Nach dem Sieg neu starten"
+      }
+    ]
   },
   {
     "id": "1_BAF/Daniel_S",
@@ -24,7 +53,21 @@
     "title": "Daniel S",
     "downloadUrl": "/pygames/1_BAF/Daniel_S/download.zip",
     "onlineUrl": "/pygames/1_BAF/Daniel_S/web/index.html",
-    "thumbnailUrl": "/pygames/1_BAF/Daniel_S/thumbnail.png"
+    "thumbnailUrl": "/pygames/1_BAF/Daniel_S/thumbnail.png",
+    "controls": [
+      {
+        "tasten": [
+          "↑"
+        ],
+        "text": "Gedrückt halten: nach oben fliegen"
+      },
+      {
+        "tasten": [
+          "Leertaste"
+        ],
+        "text": "Nach Game Over neu starten"
+      }
+    ]
   },
   {
     "id": "1_BAF/Joshua_T",
@@ -33,7 +76,21 @@
     "title": "Joshua T",
     "downloadUrl": "/pygames/1_BAF/Joshua_T/download.zip",
     "onlineUrl": "/pygames/1_BAF/Joshua_T/web/index.html",
-    "thumbnailUrl": "/pygames/1_BAF/Joshua_T/thumbnail.png"
+    "thumbnailUrl": "/pygames/1_BAF/Joshua_T/thumbnail.png",
+    "controls": [
+      {
+        "tasten": [
+          "Leertaste"
+        ],
+        "text": "Spiel starten"
+      },
+      {
+        "tasten": [
+          "↑"
+        ],
+        "text": "Springen"
+      }
+    ]
   },
   {
     "id": "1_BAF/Julius_S",
@@ -42,7 +99,33 @@
     "title": "Julius S",
     "downloadUrl": "/pygames/1_BAF/Julius_S/download.zip",
     "onlineUrl": "/pygames/1_BAF/Julius_S/web/index.html",
-    "thumbnailUrl": "/pygames/1_BAF/Julius_S/thumbnail.png"
+    "thumbnailUrl": "/pygames/1_BAF/Julius_S/thumbnail.png",
+    "controls": [
+      {
+        "tasten": [
+          "W",
+          "A",
+          "S",
+          "D"
+        ],
+        "text": "Raumschiff bewegen"
+      },
+      {
+        "tasten": [
+          "↑",
+          "←",
+          "↓",
+          "→"
+        ],
+        "text": "Raumschiff in diese Richtung drehen"
+      },
+      {
+        "tasten": [
+          "Leertaste"
+        ],
+        "text": "Schießen (solange Munition übrig ist)"
+      }
+    ]
   },
   {
     "id": "1_BAF/Junis_D",
@@ -51,7 +134,36 @@
     "title": "Junis D",
     "downloadUrl": "/pygames/1_BAF/Junis_D/download.zip",
     "onlineUrl": "/pygames/1_BAF/Junis_D/web/index.html",
-    "thumbnailUrl": "/pygames/1_BAF/Junis_D/thumbnail.png"
+    "thumbnailUrl": "/pygames/1_BAF/Junis_D/thumbnail.png",
+    "controls": [
+      {
+        "tasten": [
+          "↑"
+        ],
+        "text": "Gedrückt halten: nach oben steigen, loslassen: sinken"
+      },
+      {
+        "tasten": [
+          "↓"
+        ],
+        "text": "Nach Game Over neu starten"
+      },
+      {
+        "tasten": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "text": "Nach Game Over: Schwierigkeit wählen (leicht bis unmöglich)"
+      },
+      {
+        "tasten": [
+          "P"
+        ],
+        "text": "Nach Game Over: Übungsmodus an/aus"
+      }
+    ]
   },
   {
     "id": "1_BAF/Lea_J",
@@ -60,7 +172,24 @@
     "title": "Lea J",
     "downloadUrl": "/pygames/1_BAF/Lea_J/download.zip",
     "onlineUrl": "/pygames/1_BAF/Lea_J/web/index.html",
-    "thumbnailUrl": "/pygames/1_BAF/Lea_J/thumbnail.png"
+    "thumbnailUrl": "/pygames/1_BAF/Lea_J/thumbnail.png",
+    "controls": [
+      {
+        "tasten": [
+          "↑",
+          "←",
+          "↓",
+          "→"
+        ],
+        "text": "Raumschiff bewegen"
+      },
+      {
+        "tasten": [
+          "Maus"
+        ],
+        "text": "Klicken: Rakete abfeuern"
+      }
+    ]
   },
   {
     "id": "1_BAF/Linda_F",
@@ -69,7 +198,15 @@
     "title": "Linda F",
     "downloadUrl": "/pygames/1_BAF/Linda_F/download.zip",
     "onlineUrl": "/pygames/1_BAF/Linda_F/web/index.html",
-    "thumbnailUrl": "/pygames/1_BAF/Linda_F/thumbnail.png"
+    "thumbnailUrl": "/pygames/1_BAF/Linda_F/thumbnail.png",
+    "controls": [
+      {
+        "tasten": [
+          "Leertaste"
+        ],
+        "text": "Spiel starten, flattern und nach Game Over neu starten"
+      }
+    ]
   },
   {
     "id": "1_BAF/Louise_K",
@@ -78,7 +215,27 @@
     "title": "Louise K",
     "downloadUrl": "/pygames/1_BAF/Louise_K/download.zip",
     "onlineUrl": "/pygames/1_BAF/Louise_K/web/index.html",
-    "thumbnailUrl": "/pygames/1_BAF/Louise_K/thumbnail.png"
+    "thumbnailUrl": "/pygames/1_BAF/Louise_K/thumbnail.png",
+    "controls": [
+      {
+        "tasten": [
+          "↑",
+          "←",
+          "↓",
+          "→"
+        ],
+        "text": "Mitarbeiter 1 bewegen"
+      },
+      {
+        "tasten": [
+          "W",
+          "A",
+          "S",
+          "D"
+        ],
+        "text": "Mitarbeiter 2 bewegen"
+      }
+    ]
   },
   {
     "id": "1_BAF/Lukas_D",
@@ -87,7 +244,23 @@
     "title": "Lukas D",
     "downloadUrl": "/pygames/1_BAF/Lukas_D/download.zip",
     "onlineUrl": "/pygames/1_BAF/Lukas_D/web/index.html",
-    "thumbnailUrl": "/pygames/1_BAF/Lukas_D/thumbnail.png"
+    "thumbnailUrl": "/pygames/1_BAF/Lukas_D/thumbnail.png",
+    "controls": [
+      {
+        "tasten": [
+          "W",
+          "S"
+        ],
+        "text": "Linker Schläger hoch und runter"
+      },
+      {
+        "tasten": [
+          "↑",
+          "↓"
+        ],
+        "text": "Rechter Schläger hoch und runter"
+      }
+    ]
   },
   {
     "id": "1_BAF/Milo_R",
@@ -96,7 +269,21 @@
     "title": "Milo R",
     "downloadUrl": "/pygames/1_BAF/Milo_R/download.zip",
     "onlineUrl": "/pygames/1_BAF/Milo_R/web/index.html",
-    "thumbnailUrl": "/pygames/1_BAF/Milo_R/thumbnail.png"
+    "thumbnailUrl": "/pygames/1_BAF/Milo_R/thumbnail.png",
+    "controls": [
+      {
+        "tasten": [
+          "Leertaste"
+        ],
+        "text": "Springen"
+      },
+      {
+        "tasten": [
+          "Enter"
+        ],
+        "text": "Nach Game Over neu starten"
+      }
+    ]
   },
   {
     "id": "1_BAF/Niklas_K",
@@ -105,7 +292,21 @@
     "title": "Niklas K",
     "downloadUrl": "/pygames/1_BAF/Niklas_K/download.zip",
     "onlineUrl": "/pygames/1_BAF/Niklas_K/web/index.html",
-    "thumbnailUrl": "/pygames/1_BAF/Niklas_K/thumbnail.png"
+    "thumbnailUrl": "/pygames/1_BAF/Niklas_K/thumbnail.png",
+    "controls": [
+      {
+        "tasten": [
+          "Maus"
+        ],
+        "text": "Buttons im Menü anklicken"
+      },
+      {
+        "tasten": [
+          "Leertaste"
+        ],
+        "text": "Block absetzen"
+      }
+    ]
   },
   {
     "id": "1_BAF/Remo_S",
@@ -114,7 +315,24 @@
     "title": "Remo S",
     "downloadUrl": "/pygames/1_BAF/Remo_S/download.zip",
     "onlineUrl": "/pygames/1_BAF/Remo_S/web/index.html",
-    "thumbnailUrl": "/pygames/1_BAF/Remo_S/thumbnail.png"
+    "thumbnailUrl": "/pygames/1_BAF/Remo_S/thumbnail.png",
+    "controls": [
+      {
+        "tasten": [
+          "Leertaste"
+        ],
+        "text": "Spiel starten"
+      },
+      {
+        "tasten": [
+          "↑",
+          "←",
+          "↓",
+          "→"
+        ],
+        "text": "Mungo bewegen"
+      }
+    ]
   },
   {
     "id": "1_BAF/Roman_H",
@@ -123,7 +341,16 @@
     "title": "Roman H",
     "downloadUrl": "/pygames/1_BAF/Roman_H/download.zip",
     "onlineUrl": "/pygames/1_BAF/Roman_H/web/index.html",
-    "thumbnailUrl": "/pygames/1_BAF/Roman_H/thumbnail.png"
+    "thumbnailUrl": "/pygames/1_BAF/Roman_H/thumbnail.png",
+    "controls": [
+      {
+        "tasten": [
+          "←",
+          "→"
+        ],
+        "text": "Spielfigur nach links und rechts bewegen"
+      }
+    ]
   },
   {
     "id": "1_BAF/Samuel_TO",
@@ -132,7 +359,24 @@
     "title": "Samuel TO",
     "downloadUrl": "/pygames/1_BAF/Samuel_TO/download.zip",
     "onlineUrl": "/pygames/1_BAF/Samuel_TO/web/index.html",
-    "thumbnailUrl": "/pygames/1_BAF/Samuel_TO/thumbnail.png"
+    "thumbnailUrl": "/pygames/1_BAF/Samuel_TO/thumbnail.png",
+    "controls": [
+      {
+        "tasten": [
+          "↑",
+          "←",
+          "↓",
+          "→"
+        ],
+        "text": "Richtung der Schlange ändern"
+      },
+      {
+        "tasten": [
+          "Leertaste"
+        ],
+        "text": "Nach Game Over neu starten"
+      }
+    ]
   },
   {
     "id": "1_BAF/Sophia_H",
@@ -141,6 +385,51 @@
     "title": "Sophia H",
     "downloadUrl": "/pygames/1_BAF/Sophia_H/download.zip",
     "onlineUrl": "/pygames/1_BAF/Sophia_H/web/index.html",
-    "thumbnailUrl": "/pygames/1_BAF/Sophia_H/thumbnail.png"
+    "thumbnailUrl": "/pygames/1_BAF/Sophia_H/thumbnail.png",
+    "controls": [
+      {
+        "tasten": [
+          "W",
+          "A",
+          "S",
+          "D"
+        ],
+        "text": "Spieler 1 bewegen"
+      },
+      {
+        "tasten": [
+          "Shift links"
+        ],
+        "text": "Spieler 1: Turbo"
+      },
+      {
+        "tasten": [
+          "E"
+        ],
+        "text": "Spieler 1: schießen"
+      },
+      {
+        "tasten": [
+          "↑",
+          "←",
+          "↓",
+          "→"
+        ],
+        "text": "Spieler 2 bewegen"
+      },
+      {
+        "tasten": [
+          "Shift rechts",
+          "Num 0"
+        ],
+        "text": "Spieler 2: Turbo"
+      },
+      {
+        "tasten": [
+          "Num 1"
+        ],
+        "text": "Spieler 2: schießen"
+      }
+    ]
   }
 ]

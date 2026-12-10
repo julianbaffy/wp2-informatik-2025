@@ -1,0 +1,14 @@
+[
+  {
+    "tasten": [
+      "↑"
+    ],
+    "text": "Gedrückt halten: nach oben steigen, loslassen: sinken"
+  },
+  {
+    "tasten": [
+      "Leertaste"
+    ],
+    "text": "Nach dem Sieg neu starten"
+  }
+]

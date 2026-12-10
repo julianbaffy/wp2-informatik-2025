@@ -22,4 +22,11 @@ export type GameLink = {
 	description?: string;
 	teacher?: string;
 	thumbnailUrl?: string;
+	controls?: GameControl[] | null;
+}
+
+/** Eine Zeile der Steuerungsanleitung: Tasten nebeneinander + Beschreibung */
+export type GameControl = {
+	tasten: string[];
+	text: string;
 }

@@ -1,0 +1,45 @@
+[
+  {
+    "tasten": [
+      "W",
+      "A",
+      "S",
+      "D"
+    ],
+    "text": "Spieler 1 bewegen"
+  },
+  {
+    "tasten": [
+      "Shift links"
+    ],
+    "text": "Spieler 1: Turbo"
+  },
+  {
+    "tasten": [
+      "E"
+    ],
+    "text": "Spieler 1: schießen"
+  },
+  {
+    "tasten": [
+      "↑",
+      "←",
+      "↓",
+      "→"
+    ],
+    "text": "Spieler 2 bewegen"
+  },
+  {
+    "tasten": [
+      "Shift rechts",
+      "Num 0"
+    ],
+    "text": "Spieler 2: Turbo"
+  },
+  {
+    "tasten": [
+      "Num 1"
+    ],
+    "text": "Spieler 2: schießen"
+  }
+]

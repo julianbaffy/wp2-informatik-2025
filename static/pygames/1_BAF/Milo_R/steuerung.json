@@ -1,0 +1,14 @@
+[
+  {
+    "tasten": [
+      "Leertaste"
+    ],
+    "text": "Springen"
+  },
+  {
+    "tasten": [
+      "Enter"
+    ],
+    "text": "Nach Game Over neu starten"
+  }
+]

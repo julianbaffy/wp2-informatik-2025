@@ -1,0 +1,17 @@
+[
+  {
+    "tasten": [
+      "↑",
+      "←",
+      "↓",
+      "→"
+    ],
+    "text": "Raumschiff bewegen"
+  },
+  {
+    "tasten": [
+      "Maus"
+    ],
+    "text": "Klicken: Rakete abfeuern"
+  }
+]
