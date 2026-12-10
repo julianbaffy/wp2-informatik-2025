@@ -163,7 +163,8 @@
     height: 32px;
     border-radius: 9px;
     border: none;
-    background: rgba(255, 255, 255, 0.6);
+    /* Hintergrund nur beim Hover (siehe unten) */
+    background: transparent;
     color: var(--color-text);
     text-decoration: none;
     /* auch für <button> (Steuerung) */
